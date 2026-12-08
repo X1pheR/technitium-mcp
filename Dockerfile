@@ -5,6 +5,8 @@ COPY upstream/package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 FROM ${NODE_IMAGE} AS runtime
+
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3
 ARG VERSION=dev
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="Technitium DNS MCP — X1pheR Distribution" \
